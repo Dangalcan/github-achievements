@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Álbum de logros de GitHub</title>
+<meta name="description" content="Guía en español de los logros de GitHub: cuáles puedes conseguir hoy, niveles, riesgos, retirados y un comprobador de progreso.">
+<link rel="canonical" href="https://achievements.dangalcan.com/">
+<link rel="alternate" hreflang="es" href="https://achievements.dangalcan.com/">
+<link rel="alternate" hreflang="en" href="https://achievements.dangalcan.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://achievements.dangalcan.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Álbum de logros de GitHub">
+<meta property="og:description" content="Cuáles puedes conseguir hoy, sus niveles, los riesgos y los que ya no volverán.">
+<meta property="og:url" content="https://achievements.dangalcan.com/">
+<meta property="og:image" content="https://achievements.dangalcan.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcf33'/%3E%3Cpath d='M16 5l3.4 7 7.6 1-5.600 5.300 1.400 7.700L16 22.300 9.200 26l1.400-7.700L5 13l7.600-1z' fill='%231d1836'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;
+  --ink:#1d1836;--yellow:#ffcf33;--blue:#2242cf;--red:#b92a18;
+  --bg:light-dark(#fff,#17122b);--text:light-dark(#1d1836,#f3effc);--soft:light-dark(#564f73,#bdb4d8);
+  --panel:light-dark(#f4f1fb,#241d40);--line:light-dark(#d9d3ea,#3c3361);--link:light-dark(#2242cf,#9db0ff);--warn:light-dark(#b92a18,#ff9d8c);
+  --display:Bahnschrift,"DIN Alternate","Avenir Next Condensed","Roboto Condensed","Franklin Gothic Medium",sans-serif-condensed,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:46px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:var(--display);font-weight:700;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px);margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,46px);margin:0 0 12px}
+h3{font-size:28px;margin:0}
+h4{font-size:16px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+ul,ol{margin:0;padding-left:1.2em}li{margin-bottom:6px}
+a{color:var(--link);text-underline-offset:3px}
+code{font:.9em ui-monospace,Consolas,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--panel);padding:12px 14px;border-radius:8px;margin:10px 0;font:14px/1.5 ui-monospace,Consolas,monospace}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:var(--ink);padding:10px 14px}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.lead{font-size:20px;color:var(--soft)}
+nav{display:flex;position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+nav div{display:flex;flex:1;gap:4px;overflow-x:auto;scrollbar-width:none;padding-left:max(5vw - 10px,6px)}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 10px;font-size:15px;min-height:44px}
+nav .lang{padding-inline:16px max(5vw,16px);border-left:1px solid #ffffff40;font-weight:600}
+nav a:hover{text-decoration:underline}nav :focus-visible{outline-color:var(--yellow);outline-offset:-4px}
+.hero{background:var(--yellow);color:var(--ink);padding-block:clamp(32px,5vw,72px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero p{font-size:20px;margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+.hero :focus-visible{outline-color:var(--ink)}
+.fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fan .cromo:nth-child(1){rotate:-5deg}.fan .cromo:nth-child(2){rotate:3deg;translate:0 -10px}.fan .cromo:nth-child(3){rotate:6deg}
+.fan .cromo:nth-child(4){rotate:4deg}.fan .cromo:nth-child(5){rotate:-4deg;translate:0 8px}.fan .cromo:nth-child(6){rotate:-2deg}
+.cromo{display:flex;flex-direction:column;margin:0;background:#fff;color:#1d1836;padding:7px;border-radius:10px;box-shadow:5px 6px 0 #1d183633}
+.cromo svg{display:block;width:100%;border-radius:5px;background:var(--c)}
+.cromo figcaption{font:700 clamp(12px,1.25vw,16px)/1.15 var(--display);text-align:center;padding:8px 2px 3px;min-height:2.9em;display:grid;place-items:center}
+.notice{background:var(--ink);color:#fff}.notice .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:baseline}
+.notice h2{font-size:26px;margin:0}.notice p{margin:0}.notice a{color:var(--yellow)}
+.notice.band{padding-block:26px}
+.logro{display:grid;grid-template-columns:190px minmax(0,1.1fr) minmax(0,1fr);gap:20px 40px;padding-block:36px;border-top:1px solid var(--line)}
+.logro .cromo{align-self:start;box-shadow:0 0 0 1px var(--line),5px 6px 0 var(--line)}
+.logro .cromo figcaption{display:none}.logro .cromo{padding-bottom:7px}
+.what{font-size:18px;margin:8px 0 16px}
+.tiers{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 20px;color:#1d1836}
+.tiers li{margin:0;padding:9px 4px 8px;border-radius:7px;text-align:center;font-size:13px;line-height:1.25;background:#fff;box-shadow:inset 0 0 0 2px #1d183630}
+.tiers b{display:block;font:700 24px/1.1 var(--display)}
+.tiers li:nth-child(2){background:#eab08f}.tiers li:nth-child(3){background:#d3d9e2}.tiers li:nth-child(4){background:#f4c832}
+.once{display:inline-block;background:var(--panel);border-radius:7px;padding:9px 14px;margin:0 0 20px;font-size:15px}
+.risk{margin-top:16px;color:var(--warn)}.risk b{display:block}
+.blue{background:var(--blue);color:#fff}.blue a{color:#fff}.blue .lead{color:#e2e7ff}.blue :focus-visible,.red :focus-visible{outline-color:var(--yellow)}
+.tool{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{flex:1 1 100%;font-weight:600}
+input{flex:1 1 200px;min-height:48px;border:0;border-radius:8px;padding:0 14px;font:16px inherit;font-family:inherit;background:#fff;color:#1d1836}
+.blue .btn{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.blue .btn:disabled{opacity:.65;cursor:progress}
+.small{font-size:15px;margin-top:14px}
+.meter{margin-bottom:30px}.meter p{margin:6px 0 0}
+.meter .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.meter .num{font-size:44px}
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+.bar span{height:16px;background:#ffffff38;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yellow)}
+.bar em{font-style:normal;font-size:13px;text-align:right}
+.old{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px;margin-top:30px}
+.old .cromo svg{filter:grayscale(1)}.old .cromo{background:transparent;box-shadow:none;border:2px dashed var(--soft);color:var(--text);margin-bottom:14px}
+.old h3{font-size:22px;margin-bottom:8px}.old p{font-size:16px}
+.red{background:var(--red);color:#fff}.red a{color:#fff}
+.risks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 36px;margin-top:26px}
+.risks h3{font-size:22px;margin-bottom:8px}.risks p{margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.steps li{padding-left:4px;margin-bottom:10px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}
+.end{background:var(--yellow);color:var(--ink)}.end a:not(.btn){color:var(--ink)}.end :focus-visible{outline-color:var(--ink)}
+.sponsor-only{display:none}.sponsors .sponsor-only{display:revert}.sponsors .btn.sponsor-only{display:inline-flex}
+footer{background:var(--ink);color:#d8d1ec;font-size:15px}footer.band{padding-block:28px}footer a{color:#fff}footer p{max-width:90ch;margin:0}
+@media(max-width:980px){.logro{grid-template-columns:140px minmax(0,1fr)}.logro>:last-child{grid-column:2}.old,.risks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .in,.tool,.two,.notice .in{grid-template-columns:minmax(0,1fr)}.fan{gap:10px}}
+@media(max-width:560px){.logro{grid-template-columns:minmax(0,1fr)}.logro>*{grid-column:1!important}.logro .cromo{width:130px}.risks{grid-template-columns:minmax(0,1fr)}.old{gap:28px 18px}
+  .rel thead{display:none}.rel tr{display:block;border-top:1px solid var(--line);padding-block:10px}.rel td{display:block;border:0;padding:2px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<!-- Cuando GitHub apruebe la cuenta en GitHub Sponsors, cambia <body> por <body class="sponsors"> aquí y en en/index.html. -->
+<body>
+<a class="skip" href="#conseguir">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="shark" viewBox="0 0 120 120"><circle cx="92" cy="26" r="13" fill="#fff3c4"/><path d="M0 84q15-9 30 0t30 0 30 0 30 0v36H0z" fill="#0f6f9c"/><path d="M20 98C22 62 50 34 94 36c6 0 12 3 14 7-8 6-20 8-28 16-8 9-12 24-14 39z" fill="#4d6780"/><path d="M34 98c4-24 22-42 48-46 9-1 18-3 26-9-8 6-20 8-28 16-8 9-12 24-14 39z" fill="#e9f1f6"/><path d="M50 45c-2-13 2-24 12-32 2 12 6 20 14 24z" fill="#3b5267"/><circle cx="84" cy="44" r="3.200" fill="#12202c"/><path d="M80 59l4 5 3-8 4 4 3-8" fill="#fff" stroke="#9db3c2"/><path d="M60 57q-5 6-6 14M66 53q-6 7-7 15" fill="none" stroke="#3b5267" stroke-width="2.500" stroke-linecap="round"/><path d="M0 96q15-9 30 0t30 0 30 0 30 0v24H0z" fill="#1c8fc2"/><path d="M0 109q15-7 30 0t30 0 30 0 30 0v11H0z" fill="#55b7dd"/></symbol>
+<symbol id="pair" viewBox="0 0 120 120"><path d="M4 120c0-28 14-42 32-42s32 14 32 42z" fill="#d9472f"/><path d="M52 120c0-28 14-42 32-42s32 14 32 42z" fill="#2242cf"/><path d="M52 120c0-14 3-24 9-31 5 7 7 17 7 31z" fill="#1a2f94"/><circle cx="36" cy="54" r="19" fill="#f3c39c"/><circle cx="84" cy="54" r="19" fill="#9a5f3d"/><path d="M16 54c-2-18 9-26 21-26s21 8 18 22c-8 0-14-3-18-9-4 7-11 11-21 13z" fill="#4a2b1c"/><path d="M64 50c0-16 9-24 21-24 13 0 21 9 19 25-4-6-7-9-10-13-8 7-18 10-30 12z" fill="#1c1420"/><circle cx="30" cy="57" r="2.300"/><circle cx="43" cy="57" r="2.300"/><circle cx="78" cy="57" r="2.300"/><circle cx="91" cy="57" r="2.300"/><path d="M31 64q6 5 11 0M79 64q6 5 11 0" fill="none" stroke="#1d1836" stroke-width="2.200" stroke-linecap="round"/><path d="M48 14h24a6 6 0 016 6v6a6 6 0 01-6 6h-8l-5 6-4-6h-7a6 6 0 01-6-6v-6a6 6 0 016-6z" fill="#fff"/><path d="M53 23h.1M60 23h.1M67 23h.1" stroke="#1d1836" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="brain" viewBox="0 0 120 120"><path d="M14 22h.1M100 16h.1M108 94h.1M22 100h.1M60 10h.1M88 108h.1" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M17 74c-10 11-9 18 1 18 18 0 56-18 78-38 14-13 16-23 5-24-7 0-16 3-26 8" fill="none" stroke="#c89b1f" stroke-width="7" stroke-linecap="round"/><path d="M58 28c-10-6-22 0-23 10-11 2-15 15-8 23-4 11 5 21 16 20 5 8 14 9 19 4 6 6 17 4 20-4 12 0 18-12 12-22 5-10-1-20-11-21-3-10-16-15-25-10z" fill="#ff9fb4"/><path d="M62 85c6 6 17 4 20-4 12 0 18-12 12-22 5-10-1-20-11-21 6 16 2 38-21 47z" fill="#e87994"/><path d="M59 29v54M36 40q9 0 10 9M28 60q10-4 17 4M44 80q0-9 8-12M82 40q-10 1-11 10M93 60q-11-4-17 4M81 80q-1-9-9-11" fill="none" stroke="#b84a68" stroke-width="3" stroke-linecap="round"/><path d="M17 74c-10 11-9 18 1 18 18 0 56-18 78-38" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="star" viewBox="0 0 120 120"><path d="M60 4v14M12 26l12 9M108 26l-12 9M6 78l14-3M114 78l-14-3M60 116v-10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M60 20l12.300 25 27.700 4-20 19.500 4.700 27.500L60 83 35.300 96 40 68.500 20 49l27.700-4z" fill="#ffd23f" stroke="#ffd23f" stroke-width="6" stroke-linejoin="round"/><path d="M60 20l12.300 25L60 60zM100 49L80 68.500 60 60zM84.700 96L60 83V60zM35.300 96L40 68.500 60 60zM20 49l27.700-4L60 60z" fill="#e9a916"/><path d="M42 52q3-3 8-3.500" stroke="#fff6cf" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="quick" viewBox="0 0 120 120"><path d="M4 56h16M0 70h18M6 84h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M56 10h20v12H56z" fill="#1d1836"/><path d="M96 26l9 9-7 7-9-9z" fill="#1d1836"/><circle cx="66" cy="66" r="44" fill="#1d1836"/><circle cx="66" cy="66" r="35" fill="#fff"/><path d="M66 31a35 35 0 0130 17L66 66z" fill="#ffcf33"/><path d="M66 36v6M66 90v6M36 66h6M90 66h6" stroke="#1d1836" stroke-width="4" stroke-linecap="round"/><path d="M71 40L50 70h13l-4 23 23-32H68z" fill="#d9341f" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/></symbol>
+<symbol id="rocket" viewBox="0 0 120 120"><path d="M0 104c14-10 26-6 32 0 8-12 24-10 30 0 8-8 20-8 26 0 10-8 24-6 32 2v14H0z" fill="#fff"/><g transform="rotate(38 60 60)"><path d="M50 88q10 34 20 0z" fill="#ffcf33"/><path d="M54 88q6 20 12 0z" fill="#ff7a2f"/><path d="M42 62L26 86l18-3zM78 62l16 24-18-3z" fill="#b92a18"/><path d="M60 6c18 16 22 48 16 82H44C38 54 42 22 60 6z" fill="#f4f1fb"/><path d="M60 6c18 16 22 48 16 82H60z" fill="#cfc8e2"/><path d="M60 6c7 6 12 15 15 25H45C48 21 53 12 60 6z" fill="#d9341f"/><circle cx="60" cy="48" r="9.500" fill="#1d1836"/><circle cx="60" cy="48" r="6" fill="#7fd0f0"/></g></symbol>
+<symbol id="sponsor" viewBox="0 0 120 120"><path d="M60 108C24 84 10 66 10 46c0-26 34-34 50-10 16-24 50-16 50 10 0 20-14 38-50 62z" fill="#e3365a"/><path d="M60 108c36-24 50-42 50-62 0-15-12-24-25-23 16 18 6 54-25 85z" fill="#b81f43"/><path d="M22 44c1-9 8-14 15-14" fill="none" stroke="#ffb3c4" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="58" r="21" fill="#c99512"/><circle cx="60" cy="55" r="21" fill="#ffd23f"/><circle cx="60" cy="55" r="15" fill="none" stroke="#c99512" stroke-width="2.500"/><path d="M66 49c-2-4-12-4-12 1s12 4 12 9-10 6-13 1M60 43v24" fill="none" stroke="#8c6503" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="finish" viewBox="0 0 120 120"><rect x="10" y="20" width="100" height="78" rx="8" fill="#fff"/><path d="M10 28a8 8 0 018-8h84a8 8 0 018 8v8H10z" fill="#1d1836"/><path d="M19 28h.1M28 28h.1M37 28h.1" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="20" y="46" width="42" height="8" rx="4" fill="#cfc8e2"/><rect x="20" y="60" width="30" height="8" rx="4" fill="#cfc8e2"/><rect x="20" y="76" width="38" height="14" rx="7" fill="#2242cf"/><path d="M56 83q16-14 26-6 6 8-4 12-12 4-30-1 5-1 8-5z" fill="#ff7a2f"/><path d="M80 78L104 34q5-6 9-3t1 9L90 83z" fill="#8a5a2b"/><path d="M78 76l13 8-4 7-13-8z" fill="#c9ced8"/></symbol>
+<symbol id="arctic" viewBox="0 0 120 120"><circle cx="94" cy="24" r="10" fill="#fff"/><path d="M8 76L36 26l14 16 16-28 24 34 8-6 16 34z" fill="#fff"/><path d="M66 14l24 34 8-6 16 34H72l-8-26z" fill="#c3d6e6"/><path d="M8 76h106l-22 34H34z" fill="#7da3c0"/><path d="M0 76h120" stroke="#1d1836" stroke-width="3"/><rect x="42" y="50" width="24" height="26" rx="2" fill="#1d1836"/><path d="M48 58h12M48 65h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="mars" viewBox="0 0 120 120"><path d="M0 92q30-14 60-6t60-4v38H0z" fill="#8f3a22"/><path d="M16 104q8-5 16 0M80 100q10-5 20 0" stroke="#5f2413" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M18 34h84M24 46h72" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M60 26v28" stroke="#1d1836" stroke-width="5"/><rect x="48" y="54" width="24" height="20" rx="3" fill="#d8d1ec"/><path d="M60 54h12v20H60z" fill="#a69cc4"/><path d="M50 74L34 94M70 74l16 20M54 74l-6 20M66 74l6 20" stroke="#1d1836" stroke-width="3" stroke-linecap="round"/><rect x="46" y="16" width="28" height="9" rx="2" fill="#2a3f63"/></symbol>
+<symbol id="sleeve" viewBox="0 0 120 120"><path d="M22 0h52c10 30 18 62 22 90l-44 10C40 66 30 32 22 0z" fill="#7a72a0"/><path d="M52 0h22c10 30 18 62 22 90l-20 4C72 60 64 28 52 0z" fill="#5d557f"/><path d="M50 92l46-10 3 14-46 10z" fill="#3f385e"/><path d="M58 106l36-8c4 8 6 14 6 22H62z" fill="#e2b795"/><path d="M62 72C46 62 40 54 41 46c1-10 14-12 19-3 7-8 19-4 18 6-1 8-6 15-16 23z" fill="#e8e4f2" stroke="#1d1836" stroke-width="2.500" stroke-dasharray="4 3"/></symbol>
+<symbol id="wizard" viewBox="0 0 120 120"><ellipse cx="60" cy="96" rx="52" ry="13" fill="#3f385e"/><path d="M28 94C38 60 44 32 70 8c-2 12 6 18 18 22-10 2-12 6-8 18 6 18 10 32 14 46-20 9-46 9-66 0z" fill="#7a72a0"/><path d="M70 8c-2 12 6 18 18 22-10 2-12 6-8 18 6 18 10 32 14 46-8 3-16 5-24 6 6-26 4-58 0-92z" fill="#5d557f"/><path d="M31 84c18 8 42 8 60 0l3 10c-20 9-46 9-66 0z" fill="#d8d1ec"/><path d="M58 46l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#fff"/></symbol>
+</defs></svg>
+
+<nav aria-label="Secciones"><div>
+<a href="#conseguir">Conseguibles</a><a href="#progreso">Tu progreso</a><a href="#retirados">Retirados</a><a href="#riesgos">Riesgos</a><a href="#no-aparece">No me aparece</a><a href="#privacidad">Privacidad</a><a href="#fuentes">Fuentes</a><a class="sponsor-only" href="#apoyar">Apoyar</a>
+</div><a class="lang" href="en/" lang="en" hreflang="en">English</a></nav>
+
+<header class="hero band"><div class="in">
+<div>
+<h1>El álbum de logros de GitHub</h1>
+<p>Ocho se pueden conseguir hoy. Cuatro ya no volverán. Aquí tienes qué pide cada uno, sus niveles y los atajos que pueden costarte la cuenta.</p>
+<div class="btns"><a class="btn" href="#conseguir">Ver los logros</a><a class="btn alt" href="#progreso">Comprobar mi progreso</a></div>
+</div>
+<div class="fan" aria-hidden="true">
+<figure class="cromo" style="--c:#a8dcf0"><svg viewBox="0 0 120 120"><use href="#shark"/></svg><figcaption>Pull Shark</figcaption></figure>
+<figure class="cromo" style="--c:#322a63"><svg viewBox="0 0 120 120"><use href="#brain"/></svg><figcaption>Galaxy Brain</figcaption></figure>
+<figure class="cromo" style="--c:#2242cf"><svg viewBox="0 0 120 120"><use href="#star"/></svg><figcaption>Starstruck</figcaption></figure>
+<figure class="cromo" style="--c:#ff8a5c"><svg viewBox="0 0 120 120"><use href="#quick"/></svg><figcaption>Quickdraw</figcaption></figure>
+<figure class="cromo" style="--c:#ffd9e0"><svg viewBox="0 0 120 120"><use href="#sponsor"/></svg><figcaption>Public Sponsor</figcaption></figure>
+<figure class="cromo" style="--c:#6cc3ea"><svg viewBox="0 0 120 120"><use href="#rocket"/></svg><figcaption>YOLO</figcaption></figure>
+</div>
+</div></header>
+
+<section class="notice band" aria-labelledby="aviso"><div class="in">
+<h2 id="aviso">Están llegando con retraso</h2>
+<p>GitHub <a href="https://github.com/orgs/community/discussions/203416">reconoció en septiembre de 2026</a> demoras de varios días al conceder y mostrar logros, sin fecha de solución. El aviso seguía abierto el 27 de diciembre de 2026. Si ya cumples los requisitos, no repitas la acción: espera.</p>
+</div></section>
+
+<main>
+<section class="band" id="conseguir"><div class="in">
+<h2>Los ocho que puedes conseguir</h2>
+<p class="lead">Cinco suben de nivel: tras el básico llegan bronce (x2), plata (x3) y oro (x4). Los otros tres se ganan una sola vez.</p>
+
+<article class="logro" id="pull-shark">
+<figure class="cromo" style="--c:#a8dcf0" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#shark"/></svg></figure>
+<div><h3>Pull Shark</h3><p class="what">Pull requests abiertos por ti que acaban fusionados.</p>
+<ol class="tiers"><li><b>2</b>Básico</li><li><b>16</b>Bronce x2</li><li><b>128</b>Plata x3</li><li><b>1024</b>Oro x4</li></ol>
+<h4>Cómo conseguirlo</h4><ol><li>Elige un proyecto que ya uses: conoces sus fallos y su documentación.</li><li>Busca issues con la etiqueta <a href="https://github.com/search?q=label%3A%22good+first+issue%22+state%3Aopen&amp;type=issues">good first issue</a>.</li><li>Lee el <code>CONTRIBUTING.md</code> y comenta en el issue antes de empezar.</li><li>Abre un pull request pequeño que resuelva una sola cosa.</li></ol></div>
+<div><h4>Ten en cuenta</h4><ul><li>Cuentan los pull requests, no los commits. Uno con 50 commits suma uno.</li><li>Subir cambios directamente a <code>main</code> no suma.</li><li>Lo que se queda en un fork no cuenta: hay que fusionarlo en el repositorio original.</li><li>Hay testimonios contradictorios sobre si suman los de tus propios repositorios. GitHub no lo aclara.</li></ul>
+<p class="risk"><b>Riesgo</b>Enviar cambios triviales en masa hace perder tiempo a quienes mantienen el proyecto y puede tratarse como spam.</p></div>
+</article>
+
+<article class="logro" id="pair-extraordinaire">
+<figure class="cromo" style="--c:#ffe08a" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#pair"/></svg></figure>
+<div><h3>Pair Extraordinaire</h3><p class="what">Pull requests fusionados que incluyen commits en coautoría.</p>
+<ol class="tiers"><li><b>1</b>Básico</li><li><b>10</b>Bronce x2</li><li><b>24</b>Plata x3</li><li><b>48</b>Oro x4</li></ol>
+<h4>Cómo conseguirlo</h4><p>Si has programado algo con otra persona, añádela al final del mensaje del commit, tras una línea en blanco:</p>
+<pre tabindex="0">Corrige el total del carrito
+
+Co-authored-by: Nombre &lt;correo@example.com&gt;</pre></div>
+<div><h4>Ten en cuenta</h4><ul><li>El correo debe estar asociado a la cuenta de GitHub de esa persona. Si lo mantiene privado, puede darte su dirección <code>noreply</code>. <a href="https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors">Documentación oficial</a>.</li><li>La línea va en el mensaje del commit. En la descripción del pull request no sirve.</li><li>Desde octubre de 2026 <a href="https://github.com/orgs/community/discussions/210202">varias personas informan</a> de que este logro no se actualiza.</li></ul>
+<p class="risk"><b>Riesgo</b>Añadir a alguien que no ha participado falsea la autoría y queda en el historial de Git.</p></div>
+</article>
+
+<article class="logro" id="galaxy-brain">
+<figure class="cromo" style="--c:#322a63" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#brain"/></svg></figure>
+<div><h3>Galaxy Brain</h3><p class="what">Respuestas tuyas marcadas como aceptadas en GitHub Discussions.</p>
+<ol class="tiers"><li><b>2</b>Básico</li><li><b>8</b>Bronce x2</li><li><b>16</b>Plata x3</li><li><b>32</b>Oro x4</li></ol>
+<h4>Cómo conseguirlo</h4><ol><li>Busca proyectos que conozcas bien y que tengan la pestaña Discussions activa.</li><li>Responde en categorías de preguntas y respuestas, que son las que permiten aceptar una respuesta.</li><li>Incluye un ejemplo que funcione y enlaza la documentación.</li></ol></div>
+<div><h4>Ten en cuenta</h4><ul><li>Según la comunidad, no cuentan las respuestas a tus propias preguntas.</li><li>Las respuestas en GitHub Community no suman: GitHub <a href="https://github.com/orgs/community/discussions/106536">desactivó allí los logros</a> por el spam.</li></ul>
+<p class="risk"><b>Riesgo</b>Es el logro con advertencia más explícita: GitHub menciona bloqueos, suspensión y cierre de cuenta para quien publique spam en su comunidad con este fin.</p></div>
+</article>
+
+<article class="logro" id="starstruck">
+<figure class="cromo" style="--c:#2242cf" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#star"/></svg></figure>
+<div><h3>Starstruck</h3><p class="what">Estrellas en un mismo repositorio creado por ti.</p>
+<ol class="tiers"><li><b>16</b>Básico</li><li><b>128</b>Bronce x2</li><li><b>512</b>Plata x3</li><li><b>4096</b>Oro x4</li></ol>
+<h4>Cómo conseguirlo</h4><ol><li>Resuelve un problema concreto, aunque sea pequeño.</li><li>Explica en las primeras líneas del README qué hace y cómo se usa.</li><li>Añade una captura o un ejemplo.</li><li>Compártelo donde esté la gente a la que le sirve.</li></ol></div>
+<div><h4>Ten en cuenta</h4><ul><li>Las estrellas de varios repositorios no se suman entre sí.</li><li>El repositorio debe haberlo creado tu cuenta.</li></ul>
+<p class="risk"><b>Riesgo</b>Comprar o intercambiar estrellas. Las políticas de GitHub lo persiguen y un <a href="https://arxiv.org/abs/2412.13459">estudio sobre estrellas falsas</a> concluye que su efecto dura menos de dos meses y después perjudica.</p></div>
+</article>
+
+<article class="logro" id="finishing-touch">
+<figure class="cromo" style="--c:#bfe6d2" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#finish"/></svg></figure>
+<div><h3>Finishing Touch</h3><p class="what">Pull requests fusionados que mejoran la calidad de la interfaz de GitHub.</p>
+<ol class="tiers"><li><b>1</b>Básico</li><li><b>4</b>Bronce x2</li><li><b>16</b>Plata x3</li><li><b>32</b>Oro x4</li></ol></div>
+<div><h4>Ten en cuenta</h4><p>En la práctica parece reservado a quienes trabajan en el código de GitHub: en el perfil que revisamos, todos los pull requests que contaban eran inaccesibles. No es un objetivo realista si no trabajas allí.</p></div>
+</article>
+
+<article class="logro" id="quickdraw">
+<figure class="cromo" style="--c:#ff8a5c" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#quick"/></svg></figure>
+<div><h3>Quickdraw</h3><p class="what">Cerrar un issue o un pull request como mucho 5 minutos después de abrirlo.</p><p class="once">Una sola vez, sin niveles</p>
+<h4>Cómo conseguirlo</h4><p>Suele llegar solo: abres algo por error, ves que está duplicado y lo cierras.</p></div>
+<div><p class="risk" style="margin-top:0"><b>Riesgo</b>Abrir issues falsos en proyectos ajenos. Cada uno envía notificaciones a quienes los mantienen.</p></div>
+</article>
+
+<article class="logro" id="yolo">
+<figure class="cromo" style="--c:#6cc3ea" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#rocket"/></svg></figure>
+<div><h3>YOLO</h3><p class="what">Fusionar un pull request tuyo sin que nadie lo haya revisado.</p><p class="once">Una sola vez, sin niveles</p>
+<h4>Cómo conseguirlo</h4><p>Es lo normal si trabajas en solitario y usas pull requests en tus propios repositorios.</p></div>
+<div><h4>Ten en cuenta</h4><p>Al principio parecía necesario asignar a alguien como revisor. Según la comunidad, <a href="https://github.com/Schweinepriester/github-profile-achievements/discussions/6">dejó de hacer falta en 2022</a>.</p>
+<p class="risk"><b>Riesgo</b>Saltarte la revisión en un proyecto compartido o quitar la protección de una rama. Un fallo en producción cuesta más que una insignia.</p></div>
+</article>
+
+<article class="logro" id="public-sponsor">
+<figure class="cromo" style="--c:#ffd9e0" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#sponsor"/></svg></figure>
+<div><h3>Public Sponsor</h3><p class="what">Patrocinar a una persona u organización en GitHub Sponsors.</p><p class="once">Una sola vez, sin niveles</p>
+<h4>Cómo conseguirlo</h4><ol><li>Piensa en qué proyectos usas a menudo. En <a href="https://github.com/sponsors/explore">Explore GitHub Sponsors</a> puedes ver quién mantiene tus dependencias.</li><li>Entra en su perfil y pulsa <b>Sponsor</b>.</li><li>Elige una cantidad, y si el pago es único o mensual.</li><li>Decide quién puede ver el patrocinio y confirma.</li></ol></div>
+<div><h4>Ten en cuenta</h4><ul><li>Necesitas un correo verificado y un método de pago.</li><li>GitHub no documenta un mínimo. En la comunidad <a href="https://github.com/Schweinepriester/github-profile-achievements/discussions/628">se comenta</a> que basta con 1 USD.</li><li>No está confirmado que un patrocinio privado cuente.</li></ul>
+<p class="risk"><b>Riesgo</b>El pago mensual se renueva hasta que lo canceles; si solo quieres aportar una vez, elige <b style="display:inline">One-time</b>. El logro lo concede GitHub: desconfía de quien te lo venda.</p></div>
+</article>
+</div></section>
+
+<section class="band blue" id="progreso"><div class="in tool">
+<div><h2>¿Cuánto te falta?</h2>
+<p class="lead">Escribe tu usuario y verás tu nivel en los dos logros que se pueden calcular con datos públicos.</p>
+<form id="f"><label for="user">Usuario de GitHub</label><input id="user" name="user" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="octocat" required><button class="btn" id="go">Comprobar</button></form>
+<p class="small">La consulta va directa de tu navegador a la API de GitHub. Esta web no guarda nada ni usa cookies. No incluye tu actividad privada, así que tu nivel real puede ser mayor.</p></div>
+<div id="out" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="retirados"><div class="in">
+<h2>Los que ya no se pueden conseguir</h2>
+<p class="lead">Nadie puede ganarlos hoy. Cualquier tutorial que lo prometa está desfasado o miente.</p>
+<div class="old">
+<article><figure class="cromo" style="--c:#b7cfe0" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#arctic"/></svg></figure><h3>Arctic Code Vault Contributor</h3><p>Premiaba haber contribuido a repositorios del <a href="https://archiveprogram.github.com/">GitHub Archive Program</a>. La copia de código para el archivo del Ártico se hizo el 2 de febrero de 2020.</p></article>
+<article><figure class="cromo" style="--c:#d9a08a" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#mars"/></svg></figure><h3>Mars 2020 Contributor</h3><p>Premiaba haber contribuido a repositorios usados por el helicóptero de la misión Mars 2020. Se concedió en abril de 2021 a quienes ya habían contribuido.</p></article>
+<article><figure class="cromo" style="--c:#d6cfe6" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#sleeve"/></svg></figure><h3>Heart On Your Sleeve</h3><p>Premiaba reaccionar con un corazón. Era un experimento: reapareció por error el 27 de marzo de 2026 y GitHub <a href="https://github.com/orgs/community/discussions/190842">confirmó que ya no está disponible</a>. Niveles conocidos: 16 y 128 reacciones.</p></article>
+<article><figure class="cromo" style="--c:#cfc8e2" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#wizard"/></svg></figure><h3>Open Sourcerer</h3><p>Premiaba pull requests fusionados en varios repositorios públicos. Otro experimento retirado, con la misma historia. Niveles documentados: 8, 16 y 64 pull requests.</p></article>
+</div>
+<p style="margin-top:28px">También hay tres logros internos para el personal de GitHub: Proxima Pioneer, Proxima Staffshipper y Proxima Staffuser.</p>
+</div></section>
+
+<section class="band red" id="riesgos"><div class="in">
+<h2>Atajos que salen caros</h2>
+<p>GitHub puede retirar contenido, suspender una cuenta o cerrarla si incumple sus <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">políticas de uso</a>.</p>
+<div class="risks">
+<div><h3>Comprar o cambiar estrellas</h3><p>Las políticas prohíben el abuso de rankings y participar en mercados de actividad no auténtica.</p></div>
+<div><h3>Spam en GitHub Community</h3><p>GitHub <a href="https://github.com/orgs/community/discussions/106536">avisa</a> de contenido eliminado, bloqueo, suspensión o cierre de la cuenta.</p></div>
+<div><h3>Usar una segunda cuenta</h3><p>Aceptarte respuestas o darte estrellas con cuentas falsas está prohibido.</p></div>
+<div><h3>Dar un token a un script</h3><p>Quien controle una herramienta que «desbloquea» logros puede actuar en tu nombre y leer tus repositorios privados.</p></div>
+<div><h3>Pagar por un logro</h3><p>Pierdes el dinero: solo GitHub los concede.</p></div>
+<div><h3>Llenar el perfil de pruebas</h3><p>Quien lo revise lo verá: un logro puede enlazar a la actividad con la que lo ganaste.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in two">
+<div id="no-aparece"><h2>¿No te aparece?</h2>
+<p>Repasa la lista en orden:</p>
+<ol class="steps"><li><b>Retraso.</b> Lo normal son hasta 24 horas; con la incidencia actual pueden ser varios días.</li><li><b>Logros ocultos.</b> En <a href="https://github.com/settings/profile">tus ajustes</a> debe estar marcado «Show Achievements on my profile».</li><li><b>Actividad privada.</b> Solo cuenta si tienes activadas las contribuciones privadas.</li><li><b>Correo sin verificar.</b> Comprueba con <code>git config user.email</code> que está en tu cuenta.</li><li><b>Trabajo en un fork.</b> Tiene que fusionarse en el repositorio original.</li><li><b>Rama equivocada.</b> Los cambios deben llegar a la rama principal.</li></ol>
+<p>Si todo está bien y siguen pasando los días, escribe a <a href="https://support.github.com/">GitHub Support</a>.</p></div>
+<div id="privacidad"><h2>Privacidad</h2>
+<p><b>Ocultar todos.</b> En <a href="https://github.com/settings/profile">Settings</a>, dentro de «Profile settings», desmarca «Show Achievements on my profile» y pulsa «Update preferences».</p>
+<p><b>Ocultar uno.</b> Abre tu perfil, haz clic en el logro y pulsa el icono del ojo. Seguirás viéndolo tú, pero nadie más.</p>
+<p><b>Qué ven los demás.</b> La fecha y, a veces, el pull request o issue con el que lo ganaste. Si está en un repositorio al que no tienen acceso, ven «inaccessible».</p>
+<p><b>¿Se puede perder?</b> La <a href="https://github.com/orgs/community/discussions/176080">guía publicada en la comunidad de GitHub</a> dice que la mayoría son permanentes. Hay usuarios que cuentan que bajaron de nivel tras borrar o hacer privados los repositorios que contaban. No está confirmado; ante la duda, archívalos en lugar de borrarlos.</p>
+<p><b>Insignias que no son logros.</b> GitHub Pro, Developer Program Member, Security Bug Bounty Hunter, GitHub Campus Expert y Security Advisory Credit dependen de tu cuenta o de un programa.</p></div>
+</div></section>
+
+<section class="band" id="fuentes" style="padding-top:0"><div class="in">
+<h2>Cuánto puedes fiarte de cada dato</h2>
+<p>GitHub no mantiene una página oficial con todos los criterios, así que cada dato tiene su grado de fiabilidad.</p>
+<div class="wrap"><table class="rel"><thead><tr><th>Fiabilidad</th><th>Qué incluye</th><th>Fuente</th></tr></thead><tbody>
+<tr><td><b>Alta</b></td><td>Qué premia cada logro, niveles de Pull Shark, Galaxy Brain, Starstruck y Finishing Touch, y límite de Quickdraw</td><td>Texto que GitHub muestra al abrir el logro en perfiles públicos</td></tr>
+<tr><td><b>Alta</b></td><td>Logros experimentales retirados, retrasos y sanciones por spam</td><td>Avisos del equipo de GitHub en su comunidad</td></tr>
+<tr><td><b>Media</b></td><td>Niveles de Pair Extraordinaire y causas por las que no aparece un logro</td><td><a href="https://github.com/orgs/community/discussions/176080">Guía de la comunidad de GitHub</a> y <a href="https://github.com/Schweinepriester/github-profile-achievements">github-profile-achievements</a></td></tr>
+<tr><td><b>Baja</b></td><td>Mínimo de 1 USD, patrocinios privados, repositorios propios y pérdida de niveles</td><td>Testimonios de usuarios</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band end" id="apoyar"><div class="in">
+<h2>Ayuda a que siga al día</h2>
+<p>Los criterios cambian sin aviso. Si ves un dato desfasado, abre un issue con un enlace que lo demuestre.</p>
+<p class="sponsor-only">La guía es gratuita y lo seguirá siendo. Si te ha servido, puedes apoyarla en GitHub Sponsors. Si solo vas a patrocinar un proyecto, elige primero el que más uses.</p>
+<div class="btns"><a class="btn sponsor-only" href="https://github.com/sponsors/Dangalcan">Apoyar esta guía</a><a class="btn alt" href="https://github.com/Dangalcan/github-achievements/issues">Avisar de un error</a><a class="btn alt" href="https://github.com/Dangalcan/github-achievements">Ver el repositorio</a></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in"><p>Proyecto independiente, sin relación con GitHub. Ilustraciones originales. Licencia <a href="https://github.com/Dangalcan/github-achievements/blob/main/LICENSE">MIT</a>. Última revisión: 27 de diciembre de 2026.</p></div></footer>
+
+<script>
+{
+// Este bloque es igual en docs/index.html y docs/en/index.html. / This block is the same in both pages.
+const T={
+es:{locale:'es-ES',names:['Básico','Bronce x2','Plata x3','Oro x4'],
+  level:n=>`Nivel ${n}.`,none:'Aún sin nivel.',left:(n,s,tier)=>` Te falta${n===1?'':'n'} ${s} para ${tier}.`,max:' Es el máximo.',
+  missing:'No encontramos ese usuario, o su perfil no es público. Revisa que esté bien escrito.',
+  limit:'GitHub limita las consultas por minuto. Espera un minuto y vuelve a intentarlo.',
+  server:'GitHub no ha respondido bien. Inténtalo de nuevo en unos minutos.',
+  offline:'No hay conexión con GitHub. Revisa tu red y vuelve a intentarlo.',
+  invalid:'Ese nombre no es válido: solo letras, números y guiones.',loading:'Consultando GitHub…',
+  emptyPrs:'Escribe tu usuario para ver tus pull requests fusionados.',emptyStars:'Aquí saldrá tu repositorio con más estrellas.',
+  prs:'Pull requests públicos fusionados.',best:n=>`Tu repositorio con más estrellas: ${n}.`,noRepos:'No hay repositorios públicos.',
+  profile:'Ver los logros que GitHub ya muestra en ese perfil'},
+en:{locale:'en-US',names:['Base','Bronze x2','Silver x3','Gold x4'],
+  level:n=>`${n} tier.`,none:'No tier yet.',left:(n,s,tier)=>` ${s} more to reach ${tier}.`,max:' That is the top tier.',
+  missing:"We couldn't find that user, or their profile isn't public. Check the spelling.",
+  limit:'GitHub limits requests per minute. Wait a minute and try again.',
+  server:"GitHub didn't respond properly. Try again in a few minutes.",
+  offline:"Can't reach GitHub. Check your connection and try again.",
+  invalid:"That username isn't valid: use only letters, numbers and hyphens.",loading:'Asking GitHub…',
+  emptyPrs:'Enter your username to see your merged pull requests.',emptyStars:'Your most starred repository will show up here.',
+  prs:'Merged public pull requests.',best:n=>`Your most starred repository: ${n}.`,noRepos:'No public repositories.',
+  profile:'See the achievements GitHub already shows on that profile'}
+}[document.documentElement.lang];
+const PRS=[2,16,128,1024],STARS=[16,128,512,4096];
+const f=document.getElementById('f'),user=document.getElementById('user'),go=document.getElementById('go'),out=document.getElementById('out');
+const nf=new Intl.NumberFormat(T.locale);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const meter=(title,n,tiers,extra)=>{
+  const level=tiers.filter(t=>n>=t).length,box=el('div','meter'),top=el('div','top'),bar=el('div','bar');
+  top.append(el('h3','',title),el('span','num',nf.format(n)));
+  tiers.forEach((t,i)=>{const from=i?tiers[i-1]:0,s=el('span'),fill=el('i');fill.style.width=Math.max(0,Math.min(1,(n-from)/(t-from)))*100+'%';s.append(fill);bar.append(s)});
+  tiers.forEach(t=>bar.append(el('em','',nf.format(t))));
+  const left=tiers[level]-n;
+  const next=level<4?T.left(left,nf.format(left),T.names[level]):T.max;
+  box.append(top,bar,el('p','',(level?T.level(T.names[level-1]):T.none)+next),el('p','small',extra));
+  return box};
+const get=async path=>{
+  const r=await fetch('https://api.github.com/search/'+path,{headers:{Accept:'application/vnd.github+json'}});
+  if(r.status===422)throw Error(T.missing);
+  if(r.status===403||r.status===429)throw Error(T.limit);
+  if(!r.ok)throw Error(T.server);
+  return r.json()};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const u=user.value.trim().replace(/^@/,'');
+  if(!/^[a-z\d](?:[a-z\d]|-(?=[a-z\d]))*$/i.test(u)){out.replaceChildren(el('p','lead',T.invalid));return}
+  go.disabled=true;out.replaceChildren(el('p','lead',T.loading));
+  try{
+    const [prs,repos]=await Promise.all([get(`issues?q=author:${u}+is:pr+is:merged&per_page=1`),get(`repositories?q=user:${u}&sort=stars&per_page=1`)]);
+    const best=repos.items[0];
+    out.replaceChildren(meter('Pull Shark',prs.total_count,PRS,T.prs),meter('Starstruck',best?best.stargazers_count:0,STARS,best?T.best(best.name):T.noRepos));
+    const p=el('p'),a=el('a','',T.profile);a.href=`https://github.com/${u}?tab=achievements`;p.append(a);out.append(p);
+  }catch(err){out.replaceChildren(el('p','lead',err instanceof TypeError?T.offline:err.message))}
+  go.disabled=false});
+out.replaceChildren(meter('Pull Shark',0,PRS,T.emptyPrs),meter('Starstruck',0,STARS,T.emptyStars));
+}
+</script>
+</body>
+</html>
