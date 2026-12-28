@@ -83,6 +83,7 @@ input{flex:1 1 200px;min-height:48px;border:0;border-radius:8px;padding:0 14px;f
 .small{font-size:15px;margin-top:14px}
 .meter{margin-bottom:30px}.meter p{margin:6px 0 0}
 .meter .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.meter .num{font-size:44px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 30px}.row label{flex:none}.row input{flex:0 1 120px}
 .bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
 .bar span{height:16px;background:#ffffff38;border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--yellow)}
@@ -227,7 +228,7 @@ Co-authored-by: Nombre &lt;correo@example.com&gt;</pre></div>
 
 <section class="band blue" id="progreso"><div class="in tool">
 <div><h2>¿Cuánto te falta?</h2>
-<p class="lead">Escribe tu usuario y verás tu nivel en los dos logros que se pueden calcular con datos públicos.</p>
+<p class="lead">Escribe tu usuario y verás tu nivel en los cuatro logros que se pueden medir con datos públicos. Para Galaxy Brain hace falta un paso más.</p>
 <form id="f"><label for="user">Usuario de GitHub</label><input id="user" name="user" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="octocat" required><button class="btn" id="go">Comprobar</button></form>
 <p class="small">La consulta va directa de tu navegador a la API de GitHub. Esta web no guarda nada ni usa cookies. No incluye tu actividad privada, así que tu nivel real puede ser mayor.</p></div>
 <div id="out" aria-live="polite"></div>
@@ -304,7 +305,11 @@ es:{locale:'es-ES',names:['Básico','Bronce x2','Plata x3','Oro x4'],
   offline:'No hay conexión con GitHub. Revisa tu red y vuelve a intentarlo.',
   invalid:'Ese nombre no es válido: solo letras, números y guiones.',loading:'Consultando GitHub…',
   emptyPrs:'Escribe tu usuario para ver tus pull requests fusionados.',emptyStars:'Aquí saldrá tu repositorio con más estrellas.',
-  prs:'Pull requests públicos fusionados.',best:n=>`Tu repositorio con más estrellas: ${n}.`,noRepos:'No hay repositorios públicos.',
+  prs:'Pull requests públicos fusionados.',
+  pair:'Estimación con commits públicos, como autor o coautor, sin contar bots ni asistentes de IA. El recuento de GitHub puede ser distinto, y desde octubre de 2026 varias personas informan de que este logro no se actualiza.',
+  pairFail:'No hemos podido calcularlo ahora. Inténtalo de nuevo en unos minutos.',emptyPair:'Estimaremos tus pull requests fusionados con coautoría.',
+  brain:'GitHub no permite leer este dato desde otra web.',brainLink:'Abre tu recuento en GitHub',brainHow:' y escribe aquí el número que aparece junto a «Discussions». Si sale un aviso amarillo, ignóralo.',
+  brainLabel:'Respuestas aceptadas',emptyBrain:'Te daremos un enlace para ver tus respuestas aceptadas.',best:n=>`Tu repositorio con más estrellas: ${n}.`,noRepos:'No hay repositorios públicos.',
   profile:'Ver los logros que GitHub ya muestra en ese perfil'},
 en:{locale:'en-US',names:['Base','Bronze x2','Silver x3','Gold x4'],
   level:n=>`${n} tier.`,none:'No tier yet.',left:(n,s,tier)=>` ${s} more to reach ${tier}.`,max:' That is the top tier.',
@@ -314,41 +319,79 @@ en:{locale:'en-US',names:['Base','Bronze x2','Silver x3','Gold x4'],
   offline:"Can't reach GitHub. Check your connection and try again.",
   invalid:"That username isn't valid: use only letters, numbers and hyphens.",loading:'Asking GitHub…',
   emptyPrs:'Enter your username to see your merged pull requests.',emptyStars:'Your most starred repository will show up here.',
-  prs:'Merged public pull requests.',best:n=>`Your most starred repository: ${n}.`,noRepos:'No public repositories.',
+  prs:'Merged public pull requests.',
+  pair:"Estimated from public commits, as author or co-author, leaving out bots and AI assistants. GitHub's own count may differ, and since October 2026 several people report that this achievement isn't updating.",
+  pairFail:"We couldn't work this out right now. Try again in a few minutes.",emptyPair:'We will estimate your merged co-authored pull requests.',
+  brain:"GitHub doesn't let other sites read this number.",brainLink:'Open your count on GitHub',brainHow:' and enter the number shown next to “Discussions”. If you see a yellow notice, ignore it.',
+  brainLabel:'Accepted answers',emptyBrain:'We will give you a link to see your accepted answers.',best:n=>`Your most starred repository: ${n}.`,noRepos:'No public repositories.',
   profile:'See the achievements GitHub already shows on that profile'}
 }[document.documentElement.lang];
-const PRS=[2,16,128,1024],STARS=[16,128,512,4096];
+const PRS=[2,16,128,1024],STARS=[16,128,512,4096],PAIRS=[1,10,24,48],ANSWERS=[2,8,16,32];
 const f=document.getElementById('f'),user=document.getElementById('user'),go=document.getElementById('go'),out=document.getElementById('out');
 const nf=new Intl.NumberFormat(T.locale);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
-const meter=(title,n,tiers,extra)=>{
+const meter=(title,n,tiers,extra,sign='')=>{
   const level=tiers.filter(t=>n>=t).length,box=el('div','meter'),top=el('div','top'),bar=el('div','bar');
-  top.append(el('h3','',title),el('span','num',nf.format(n)));
+  top.append(el('h3','',title),el('span','num',n===null?'–':sign+nf.format(n)));
   tiers.forEach((t,i)=>{const from=i?tiers[i-1]:0,s=el('span'),fill=el('i');fill.style.width=Math.max(0,Math.min(1,(n-from)/(t-from)))*100+'%';s.append(fill);bar.append(s)});
   tiers.forEach(t=>bar.append(el('em','',nf.format(t))));
   const left=tiers[level]-n;
   const next=level<4?T.left(left,nf.format(left),T.names[level]):T.max;
-  box.append(top,bar,el('p','',(level?T.level(T.names[level-1]):T.none)+next),el('p','small',extra));
+  box.append(top,bar);
+  if(n!==null)box.append(el('p','',(level?T.level(T.names[level-1]):T.none)+next));
+  if(extra)box.append(el('p','small',extra));
   return box};
+const failed=(title,text)=>{const box=el('div','meter');box.append(el('h3','',title),el('p','',text));return box};
 const get=async path=>{
-  const r=await fetch('https://api.github.com/search/'+path,{headers:{Accept:'application/vnd.github+json'}});
+  const r=await fetch('https://api.github.com/'+path,{headers:{Accept:'application/vnd.github+json'}});
   if(r.status===422)throw Error(T.missing);
   if(r.status===403||r.status===429)throw Error(T.limit);
   if(!r.ok)throw Error(T.server);
   return r.json()};
+// Merged pull requests with a human co-author, estimated from public commits: those by the user and those that credit the user.
+// Squash commits carry the number in the title; the rest need one request each, so they are capped.
+const BOTS=/\[bot\]@|^noreply@(anthropic|openai)\.com$|^codex@openai\.com$|^(\d+\+)?copilot@|^cursoragent@|@aider\.chat$/i;
+const pairs=async u=>{
+  const search=q=>get(`search/commits?q=${q}&per_page=100`);
+  const pages=await Promise.all([search(`author:${u}+%22Co-authored-by%22`),search(`%22${u}@users.noreply.github.com%22`)]);
+  const seen=new Set(),prs=new Set(),rest=[],self=new RegExp(`^(\\d+\\+)?${u}@users\\.noreply\\.github\\.com$`,'i');
+  for(const {sha,commit,author,repository} of pages.flatMap(p=>p.items)){
+    if(seen.has(sha))continue;
+    seen.add(sha);
+    const from=commit.author.email.toLowerCase(),mine=self.test(from)||author?.login.toLowerCase()===u.toLowerCase();
+    const mails=[...commit.message.matchAll(/^co-authored-by:.*<([^>]+)>/gim)].map(m=>m[1].toLowerCase());
+    if(mine?!mails.some(m=>m!==from&&!self.test(m)&&!BOTS.test(m)):BOTS.test(from)||!mails.some(m=>self.test(m)))continue;
+    const n=commit.message.split('\n')[0].match(/\(#(\d+)\)\s*$/);
+    if(n)prs.add(repository.full_name+'#'+n[1]);else rest.push(`repos/${repository.full_name}/commits/${sha}/pulls`);
+  }
+  const found=await Promise.all(rest.slice(0,12).map(p=>get(p).catch(()=>[])));
+  for(const p of found.flat())if(p.merged_at)prs.add(p.base.repo.full_name+'#'+p.number);
+  return prs.size};
+// GitHub has no public endpoint for accepted answers, so the visitor copies the number from GitHub's own search.
+const brain=u=>{
+  const box=el('div'),how=el('p','small',T.brain+' '),a=el('a','',T.brainLink),row=el('div','row'),label=el('label','',T.brainLabel),input=el('input');
+  a.href='https://github.com/search?type=discussions&q='+encodeURIComponent(`answered-by:${u} -author:${u} -repo:community/community`);a.target='_blank';a.rel='noopener';
+  how.append(a,T.brainHow);
+  input.id=label.htmlFor='answers';input.type='number';input.min=0;input.inputMode='numeric';input.placeholder='0';
+  const draw=()=>meter('Galaxy Brain',input.value===''?null:Math.max(0,Math.floor(input.valueAsNumber)||0),ANSWERS,'');
+  let shown=draw();
+  input.addEventListener('input',()=>{const next=draw();shown.replaceWith(next);shown=next});
+  row.append(label,input);box.append(shown,how,row);
+  return box};
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const u=user.value.trim().replace(/^@/,'');
   if(!/^[a-z\d](?:[a-z\d]|-(?=[a-z\d]))*$/i.test(u)){out.replaceChildren(el('p','lead',T.invalid));return}
   go.disabled=true;out.replaceChildren(el('p','lead',T.loading));
   try{
-    const [prs,repos]=await Promise.all([get(`issues?q=author:${u}+is:pr+is:merged&per_page=1`),get(`repositories?q=user:${u}&sort=stars&per_page=1`)]);
+    const [prs,repos,pair]=await Promise.all([get(`search/issues?q=author:${u}+is:pr+is:merged&per_page=1`),get(`search/repositories?q=user:${u}&sort=stars&per_page=1`),pairs(u).catch(()=>null)]);
     const best=repos.items[0];
-    out.replaceChildren(meter('Pull Shark',prs.total_count,PRS,T.prs),meter('Starstruck',best?best.stargazers_count:0,STARS,best?T.best(best.name):T.noRepos));
+    out.replaceChildren(meter('Pull Shark',prs.total_count,PRS,T.prs),meter('Starstruck',best?best.stargazers_count:0,STARS,best?T.best(best.name):T.noRepos),
+      pair===null?failed('Pair Extraordinaire',T.pairFail):meter('Pair Extraordinaire',pair,PAIRS,T.pair,'≈ '),brain(u));
     const p=el('p'),a=el('a','',T.profile);a.href=`https://github.com/${u}?tab=achievements`;p.append(a);out.append(p);
   }catch(err){out.replaceChildren(el('p','lead',err instanceof TypeError?T.offline:err.message))}
   go.disabled=false});
-out.replaceChildren(meter('Pull Shark',0,PRS,T.emptyPrs),meter('Starstruck',0,STARS,T.emptyStars));
+out.replaceChildren(meter('Pull Shark',0,PRS,T.emptyPrs),meter('Starstruck',0,STARS,T.emptyStars),meter('Pair Extraordinaire',0,PAIRS,T.emptyPair),meter('Galaxy Brain',0,ANSWERS,T.emptyBrain));
 }
 </script>
 </body>
